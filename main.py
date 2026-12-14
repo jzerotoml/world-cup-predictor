@@ -1,3 +1,12 @@
+from pathlib import Path
+
+OUTPUT_PATH = Path(__file__).resolve().with_name("ranking_mundial_2026.csv")
+
+if OUTPUT_PATH.exists():
+    raise SystemExit(
+        f"Refusing to overwrite protected operational baseline: {OUTPUT_PATH}"
+    )
+
 import os
 import pandas as pd
 from dotenv import load_dotenv
@@ -186,9 +195,10 @@ for i, (_, fila) in enumerate(ranking.iterrows(), start=1):
     print(f"{i}. {fila['team']}")
 
 ranking.to_csv(
-    "ranking_mundial_2026.csv",
+    OUTPUT_PATH,
     index=False,
-    encoding="utf-8-sig"
+    encoding="utf-8-sig",
+    mode="x"
 )
 
 print("\nCSV generado correctamente.")
