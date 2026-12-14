@@ -8,6 +8,7 @@ import numpy as np
 # ---------------------------------
 
 def calcular_probabilidades(elo_a, elo_b):
+    """Return normalized probabilities in (team A win, draw, team B win) order."""
 
     prob_a = 1 / (1 + 10 ** ((elo_b - elo_a) / 400))
     prob_b = 1 - prob_a
