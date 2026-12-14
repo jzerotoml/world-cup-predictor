@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="team-page">
+
+<h1>Equipos</h1>
+
+<select id="teamSelect" onchange="loadTeam()">
+    <option disabled selected>Selecciona un equipo</option>
+</select>
+
+<div class="card">
+    <img id="flag" width="80">
+
+    <h2 id="teamName"></h2>
+
+    <p><b>ELO:</b> <span id="elo"></span></p>
+    <p><b>Federación:</b> <span id="fed"></span></p>
+    <p><b>Entrenador:</b> <span id="coach"></span></p>
+    <p><b>Convocatoria</b><span id="jugadores"></span></p>
+</div>
+
+<script src="/static/team.js"></script>
+
+</body>
+</body>
+</html>
