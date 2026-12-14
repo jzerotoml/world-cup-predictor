@@ -41,7 +41,7 @@ def simular():
     elo_b = obtener_elo(equipo_b)
 
     # 1. probabilidades
-    p_a, p_b, p_empate = calcular_probabilidades(elo_a, elo_b)
+    p_a, p_empate, p_b = calcular_probabilidades(elo_a, elo_b)
 
     # 2. goles
     goles_a, goles_b, ganador = simular_goles(
