@@ -5,7 +5,7 @@ from pathlib import Path
 import app as api
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 EXPECTED_TEAM_NAMES = {
     "Spain": "España",

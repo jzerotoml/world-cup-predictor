@@ -8,7 +8,7 @@ from unittest.mock import call, patch
 import simulador_grupos as group_simulator
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DRAW_RESULTS = [(0, 0, "Empate")] * 6
 MIXED_RESULTS = [
     (2, 0, "Spain"),

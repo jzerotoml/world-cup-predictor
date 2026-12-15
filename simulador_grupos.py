@@ -6,7 +6,8 @@ import pandas as pd
 from simulador import simular_goles
 
 
-RANKING_PATH = Path(__file__).resolve().with_name("ranking_mundial_2026.csv")
+ROOT = Path(__file__).resolve().parent
+RANKING_PATH = ROOT / "data" / "baselines" / "ranking_mundial_2026.csv"
 ranking = pd.read_csv(RANKING_PATH)
 elos = dict(zip(ranking["team"], ranking["elo"]))
 

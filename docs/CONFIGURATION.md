@@ -37,6 +37,28 @@ Boolean values accepted as enabled are `1`, `true`, `yes`, and `on`, matched cas
 
 Automated tests use Flask's test client and do not enable debug mode unless explicitly testing configuration parsing.
 
+## Repository commands
+
+Run the complete automated suite with:
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+Run optional data scripts through the `scripts` package:
+
+```sh
+python -m scripts.predict_match
+python -m scripts.diagnose_api
+```
+
+Install the web and testing dependencies with `requirements.txt`. Database and
+data engineering dependencies are optional and listed in `requirements-data.txt`:
+
+```sh
+python -m pip install -r requirements-data.txt
+```
+
 ## Environment variables
 
 `.env.example` contains placeholder-only configuration. The Flask prediction application does not require database credentials. The optional `DB_*` values are relevant only to database ingestion scripts and must not contain real credentials in a tracked file.
@@ -77,4 +99,4 @@ This repository establishes an application-level baseline, not a comprehensive p
 - Static inspection of JavaScript cannot prove browser-wide XSS resistance.
 - A restrictive Content Security Policy is deferred until inline scripts, styles, external resources, and video behavior are reviewed across all deployment targets.
 - Authentication, authorization, rate limiting, and infrastructure protections are outside the current scope.
-- Flask-CORS remains in `requirements.txt` but is currently unused; broad dependency cleanup is deferred to F09.
+- Flask-CORS is not declared because the application uses same-origin communication.

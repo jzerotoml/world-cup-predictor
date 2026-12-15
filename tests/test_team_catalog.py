@@ -7,7 +7,7 @@ import app as api
 import pandas as pd
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class TeamCatalogTests(unittest.TestCase):

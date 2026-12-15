@@ -7,7 +7,7 @@ from unittest.mock import patch
 import app as api
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class SecurityConfigurationTests(unittest.TestCase):
@@ -68,8 +68,8 @@ class SecurityConfigurationTests(unittest.TestCase):
             "/.git/config",
             "/app.py",
             "/requirements.txt",
-            "/ranking_mundial_2026.csv",
-            "/data/ranking_elo_2026.csv",
+            "/data/baselines/ranking_mundial_2026.csv",
+            "/data/baselines/ranking_elo_2026.csv",
             "/.env.example",
         )
         for path in protected_paths:
@@ -112,9 +112,9 @@ class SecurityConfigurationTests(unittest.TestCase):
 
     def test_protected_ranking_hashes_remain_unchanged(self):
         expected_hashes = {
-            "ranking_mundial_2026.csv":
+            "data/baselines/ranking_mundial_2026.csv":
                 "c83f76584b52d11077af25fda12ed921e895e2388282926a5ff7781d45eeadd3",
-            "data/ranking_elo_2026.csv":
+            "data/baselines/ranking_elo_2026.csv":
                 "bf63d81fa3d9a11c856415e980155f6048a4b653c7df64ca5d49b23548403ff2",
         }
         for relative_path, expected_hash in expected_hashes.items():
