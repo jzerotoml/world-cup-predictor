@@ -1,7 +1,7 @@
 # Experimental Group Simulator
 
 `simulador_grupos.py` runs a single experimental four-team round robin using
-the operational `ranking_mundial_2026.csv` Elo ratings and
+the operational `data/baselines/ranking_mundial_2026.csv` Elo ratings and
 `simulador.simular_goles()`. Importing the module loads the ranking but does not
 run matches or print output. Run `python simulador_grupos.py` from the project
 environment to print the six simulated fixtures and final standings.
@@ -29,5 +29,5 @@ simulation.
 Run the simulator tests with:
 
 ```sh
-python -m unittest -v test_group_simulator
+python -m unittest discover -s tests -v
 ```

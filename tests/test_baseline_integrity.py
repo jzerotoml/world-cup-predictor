@@ -6,13 +6,13 @@ import unittest
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 RANKINGS = {
-    "ranking_mundial_2026.csv": {
+    "data/baselines/ranking_mundial_2026.csv": {
         "sha256": "c83f76584b52d11077af25fda12ed921e895e2388282926a5ff7781d45eeadd3",
         "teams": 48,
     },
-    "data/ranking_elo_2026.csv": {
+    "data/baselines/ranking_elo_2026.csv": {
         "sha256": "bf63d81fa3d9a11c856415e980155f6048a4b653c7df64ca5d49b23548403ff2",
         "teams": 284,
     },
@@ -45,11 +45,11 @@ class RankingIntegrityTests(unittest.TestCase):
                 self.assertTrue(all(a >= b for a, b in zip(elos, elos[1:])))
 
     def test_main_refuses_overwrite_before_importing_dependencies(self):
-        baseline_path = ROOT / "ranking_mundial_2026.csv"
+        baseline_path = ROOT / "data" / "baselines" / "ranking_mundial_2026.csv"
         original_hash = hashlib.sha256(baseline_path.read_bytes()).hexdigest()
 
         result = subprocess.run(
-            [sys.executable, "-S", str(ROOT / "main.py")],
+            [sys.executable, "-S", str(ROOT / "scripts" / "generate_ranking.py")],
             cwd=ROOT,
             env={},
             capture_output=True,

@@ -1,5 +1,6 @@
 import math
 import os
+from pathlib import Path
 
 from flask import Flask, request, jsonify, render_template
 import pandas as pd
@@ -25,8 +26,11 @@ def add_security_headers(response):
     response.headers["X-Frame-Options"] = "DENY"
     return response
 
+ROOT = Path(__file__).resolve().parent
+RANKING_PATH = ROOT / "data" / "baselines" / "ranking_mundial_2026.csv"
+
 # Cargar ranking UNA vez
-ranking = pd.read_csv("ranking_mundial_2026.csv")
+ranking = pd.read_csv(RANKING_PATH)
 
 def obtener_elo(nombre):
 

@@ -1,2 +1,2 @@
-/ranking_mundial_2026.csv -text
-/data/ranking_elo_2026.csv -text
+/data/baselines/ranking_mundial_2026.csv -text
+/data/baselines/ranking_elo_2026.csv -text
