@@ -1,2 +1,8 @@
 /data/baselines/ranking_mundial_2026.csv -text
 /data/baselines/ranking_elo_2026.csv -text
+
+# Preserve historical datasets byte-for-byte
+/data/baselines/*.csv -text
+/data/raw/*.csv -text
+/data/raw/*.pdf -text
+/data/processed/*.json -text
