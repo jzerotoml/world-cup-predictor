@@ -14,7 +14,7 @@ async function loadTeams() {
     teamsStatus.textContent = "Loading teams...";
 
     try {
-        const response = await fetch("/teams");
+        const response = await fetch(document.body.dataset.teamsUrl);
         if (!response.ok) {
             throw new Error("The team catalog request failed.");
         }
@@ -70,7 +70,7 @@ async function simular() {
             return;
         }
 
-        const response = await fetch("http://127.0.0.1:5000/simular", {
+        const response = await fetch(document.body.dataset.simulateUrl, {
 
             method: "POST",
 
