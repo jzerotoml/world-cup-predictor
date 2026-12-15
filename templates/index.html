@@ -4,29 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>COPA MUNDIAL DE LA FIFA 2026</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
 
 <body>
 
     <header>
         <div class="logo">
-            <img src="fifa-world-cup-2026-logo-footylogos.png" alt="Logo Copa Mundial 2026">
+            <img src="{{ url_for('static', filename='images/fifa-world-cup-2026-logo-footylogos.png') }}" alt="Logo Copa Mundial 2026">
         </div>
         <div class="titulo">
             <h1>FIFA WORLD CUP 2026</h1>
             <nav>
-            <a href="#equipos">Equipos Participantes</a>
-            <a href="Grupos"> Grupos del Mundial</a>
-            <a href="#sede">Sedes del Los Partidos</a>
-            <a href="#calendario">Calendario de Partidos</a>
+            <a href="{{ url_for('predictions') }}">Equipos Participantes</a>
+            <span aria-disabled="true">Grupos del Mundial (No disponible)</span>
+            <span aria-disabled="true">Sedes de los partidos (No disponible)</span>
+            <span aria-disabled="true">Calendario de partidos (No disponible)</span>
             </nav>
         </div>
     </header>
 
     <main>
         <video autoplay muted loop playsinline id="video-fondo">
-            <source src="videos/video1.mp4" type="video/mp4">
+            <source src="{{ url_for('static', filename='videos/video1.mp4') }}" type="video/mp4">
         </video>
 
         <div class="contenido">
@@ -36,7 +36,7 @@
             <p>Este proyecto busca recrear el comportamiento de un torneo real utilizando datos y modelos matemáticos para estimar resultados posibles de cada encuentro.
             </p>
             
-            <a href="predictions.html" class="btn-iniciar">Iniciar</a>
+            <a href="{{ url_for('predictions') }}" class="btn-iniciar">Iniciar</a>
 
 
 
@@ -69,7 +69,7 @@
     <div class="features">
 
         <div class="card">
-            <h3><a href="predictions.html" target="_self">Equipos Participantes</a></h3>
+            <h3><a href="{{ url_for('predictions') }}">Equipos Participantes</a></h3>
             <p>Simula partidos entre selecciones nacionales y obtén:</p>
         </div>
 

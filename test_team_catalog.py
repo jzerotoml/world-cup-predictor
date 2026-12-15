@@ -99,17 +99,17 @@ class TeamCatalogTests(unittest.TestCase):
 
     def test_frontend_populates_both_selectors_from_same_endpoint(self):
         script = (ROOT / "static" / "script.js").read_text(encoding="utf-8")
-        template = (ROOT / "templates" / "predictions.html").read_text(
-            encoding="utf-8"
-        )
+        response = self.client.get("/predictions")
+        rendered_template = response.get_data(as_text=True)
 
-        self.assertIn('fetch("/teams")', script)
+        self.assertIn("document.body.dataset.teamsUrl", script)
+        self.assertIn('data-teams-url="/teams"', rendered_template)
         self.assertIn('document.getElementById("teamA")', script)
         self.assertIn('document.getElementById("teamB")', script)
         self.assertIn("for (const selector of [teamA, teamB])", script)
-        self.assertIn('id="teamA" disabled', template)
-        self.assertIn('id="teamB" disabled', template)
-        self.assertIn('id="predictButton"', template)
+        self.assertIn('id="teamA" disabled', rendered_template)
+        self.assertIn('id="teamB" disabled', rendered_template)
+        self.assertIn('id="predictButton"', rendered_template)
         self.assertNotIn('"Ivory"', script)
         self.assertNotIn("const teams = [", script)
 
