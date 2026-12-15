@@ -1,76 +1,63 @@
-const teams = [
-"Spain",
-"France",
-"Portugal",
-"Argentina",
-"Brazil",
-"England",
-"Ecuador",
-"Netherlands",
-"Colombia",
-"Croatia",
-"Germany",
-"Morocco",
-"South Korea",
-"Mexico",
-"Algeria",
-"Belgium",
-"Japan",
-"Switzerland",
-"Uruguay",
-"Ivory",
-"Austria",
-"Egypt",
-"Paraguay",
-"Senegal",
-"Turkey",
-"Australia",
-"Canada",
-"Cape Verde",
-"Norway",
-"Tunisia",
-"South Africa",
-"United States",
-"Scotland",
-"New Zealand",
-"Saudi Arabia",
-"Curaçao",
-"Iran",
-"Iraq",
-"Bosnia and Herzegovina",
-"Uzbekistan",
-"Sweden",
-"Panama",
-"Jordan",
-"Ghana",
-"DR Congo",
-"Qatar",
-"Czech Republic",
-"Haiti"
-];
+let teamCatalogReady = false;
 
-window.onload = () => {
+window.addEventListener("DOMContentLoaded", loadTeams);
 
+async function loadTeams() {
     const teamA = document.getElementById("teamA");
     const teamB = document.getElementById("teamB");
+    const predictButton = document.getElementById("predictButton");
+    const teamsStatus = document.getElementById("teamsStatus");
 
-    teams.forEach(team => {
+    teamA.disabled = true;
+    teamB.disabled = true;
+    predictButton.disabled = true;
+    teamsStatus.textContent = "Loading teams...";
 
-        const optionA = document.createElement("option");
-        optionA.value = team;
-        optionA.textContent = team;
-        teamA.appendChild(optionA);
+    try {
+        const response = await fetch("/teams");
+        if (!response.ok) {
+            throw new Error("The team catalog request failed.");
+        }
 
-        const optionB = document.createElement("option");
-        optionB.value = team;
-        optionB.textContent = team;
-        teamB.appendChild(optionB);
-    });
-};
+        const payload = await response.json();
+        if (
+            !payload ||
+            !Array.isArray(payload.teams) ||
+            payload.teams.length === 0 ||
+            payload.teams.some(team => typeof team !== "string" || !team.trim()) ||
+            new Set(payload.teams.map(team => team.toLowerCase())).size !==
+                payload.teams.length
+        ) {
+            throw new Error("The team catalog response is invalid.");
+        }
+
+        for (const team of payload.teams) {
+            for (const selector of [teamA, teamB]) {
+                const option = document.createElement("option");
+                option.value = team;
+                option.textContent = team;
+                selector.appendChild(option);
+            }
+        }
+
+        teamA.disabled = false;
+        teamB.disabled = false;
+        teamCatalogReady = true;
+        predictButton.disabled = false;
+        teamsStatus.textContent = "";
+    } catch (error) {
+        console.error(error);
+        teamsStatus.textContent = "Unable to load teams. Please try again later.";
+    }
+}
 
 async function simular() {
 
     try {
+
+        if (!teamCatalogReady) {
+            return;
+        }
 
         const equipo_a = document.getElementById("teamA").value;
         const equipo_b = document.getElementById("teamB").value;

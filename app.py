@@ -30,6 +30,28 @@ def obtener_elo(nombre):
     return elo if math.isfinite(elo) else None
 
 
+def obtener_equipos():
+    equipos = []
+    equipos_vistos = set()
+
+    for _, fila in ranking.iterrows():
+        nombre = fila["team"]
+        if not isinstance(nombre, str) or not nombre.strip():
+            continue
+
+        try:
+            elo = float(fila["elo"])
+        except (OverflowError, TypeError, ValueError):
+            continue
+
+        identificador = nombre.casefold()
+        if math.isfinite(elo) and identificador not in equipos_vistos:
+            equipos.append(nombre)
+            equipos_vistos.add(identificador)
+
+    return sorted(equipos, key=lambda equipo: (equipo.casefold(), equipo))
+
+
 def _error_response(code, message, status):
     return jsonify({
         "error": {
@@ -62,6 +84,12 @@ def index():
 @app.route("/predictions")
 def predictions():
     return render_template("predictions.html")
+
+
+@app.route("/teams", methods=["GET"])
+def equipos_disponibles():
+    return jsonify({"teams": obtener_equipos()})
+
 
 # API endpoint
 @app.route("/simular", methods=["POST"])

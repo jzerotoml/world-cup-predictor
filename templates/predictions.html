@@ -15,16 +15,17 @@
 
         <h3>Select Teams</h3>
 
-        <select id="teamA">
-            <option disabled selected>Choose Team 1</option>
+        <select id="teamA" disabled>
+            <option value="" disabled selected>Choose Team 1</option>
         </select>
 
-        <select id="teamB">
-            <option disabled selected>Choose Team 2</option>
+        <select id="teamB" disabled>
+            <option value="" disabled selected>Choose Team 2</option>
         </select>
 
-        <button onclick="simular()">Predict</button>
+        <button id="predictButton" onclick="simular()" disabled>Predict</button>
 
+        <div id="teamsStatus" role="status" aria-live="polite"></div>
         <div id="resultado"></div>
 
     </div>
