@@ -14,12 +14,12 @@
             <img src="{{ url_for('static', filename='images/fifa-world-cup-2026-logo-footylogos.png') }}" alt="Logo Copa Mundial 2026">
         </div>
         <div class="titulo">
-            <h1>FIFA WORLD CUP 2026</h1>
+            <h1>COPA MUNDIAL DE LA FIFA 2026</h1>
             <nav>
-            <a href="{{ url_for('predictions') }}">Equipos Participantes</a>
-            <span aria-disabled="true">Grupos del Mundial (No disponible)</span>
-            <span aria-disabled="true">Sedes de los partidos (No disponible)</span>
-            <span aria-disabled="true">Calendario de partidos (No disponible)</span>
+            <a href="{{ url_for('predictions') }}">Selecciones participantes</a>
+            <span aria-disabled="true">Grupos (No disponible)</span>
+            <span aria-disabled="true">Estadios (No disponible)</span>
+            <span aria-disabled="true">Calendario (No disponible)</span>
             </nav>
         </div>
     </header>
@@ -30,8 +30,8 @@
         </video>
 
         <div class="contenido">
-            <h2>Predictor de Partidos y Analisis Estadistico</h2>
-            <p>Bienvenido al Simulador de la Copa Mundial 2026, una plataforma interactiva donde los partidos se generan mediante un modelo estadístico basado en ELO, probabilidades y simulación de goles. en este proyecto estaremos mostrando un sistema de estimacion de vicotrias y marcadores medante metodos estadisticos precisos, para la clase de Estadistica Aplicada</p>
+            <h2>Predictor de partidos y análisis estadístico</h2>
+            <p>Bienvenido al simulador de la Copa Mundial 2026, una plataforma interactiva que genera partidos mediante un modelo estadístico basado en clasificación Elo, probabilidades y simulación de goles. Este proyecto muestra un sistema de estimación de victorias y marcadores mediante métodos estadísticos precisos.</p>
             <br>
             <p>Este proyecto busca recrear el comportamiento de un torneo real utilizando datos y modelos matemáticos para estimar resultados posibles de cada encuentro.
             </p>
@@ -43,11 +43,11 @@
             <h3>Cómo funciona el simulador</h3>
             <p>El sistema utiliza tres componentes principales:
             <ul>
-                <li>ELO Rating: mide la fuerza relativa de cada selección</li>
+                <li>Clasificación Elo: mide la fuerza relativa de cada selección</li>
                 <li>Modelo probabilístico: estima victoria, empate o derrota</li>
                 <li>Simulación de goles: genera el marcador final usando distribución estadística</li>
             </ul>
-            <h3>Objetivo del Proyecto</h3>
+            <h3>Objetivo del proyecto</h3>
             <p>Este simulador no busca predecir el futuro con exactitud, sino ofrecer una representación probabilística del fútbol, donde cada partido puede tener múltiples resultados posibles.</p>
         </div>
 
@@ -55,27 +55,26 @@
     </main>
 
     <div>
-        <h3>Que Puedes Hacer?</h3>
-        <p>Simula partidos entre selecciones nacionales y obtén:
+        <h3>¿Qué puedes hacer?</h3>
+            <p>Simula partidos entre selecciones nacionales y obtén:</p>
         <ul>
             <li>Probabilidad de victoria</li>
             <li>Probabilidad de empate</li>
             <li>Marcador simulado</li>
             <li>Resultado del partido basado en goles</li>
         </ul>
-        </p>
     </div>
 
     <div class="features">
 
         <div class="card">
-            <h3><a href="{{ url_for('predictions') }}">Equipos Participantes</a></h3>
+            <h3><a href="{{ url_for('predictions') }}">Selecciones participantes</a></h3>
             <p>Simula partidos entre selecciones nacionales y obtén:</p>
         </div>
 
         <div class="card">
             <h3>Ranking</h3>
-            <p>Consulta el ranking de selecciones basado en el sistema ELO, que ajusta la fuerza de cada equipo según su rendimiento.</p>
+            <p>Consulta el ranking de selecciones basado en el sistema Elo, que ajusta la fuerza de cada selección según su rendimiento.</p>
         </div>
 
         <div class="card">

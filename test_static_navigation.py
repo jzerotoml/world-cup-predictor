@@ -158,7 +158,7 @@ class StaticNavigationTests(unittest.TestCase):
             {rule.rule for rule in api.app.url_map.iter_rules()},
         )
         template = (ROOT / "templates" / "teams.html").read_text(encoding="utf-8")
-        self.assertIn("Detalles de equipos no disponibles", template)
+        self.assertIn("Detalles de selecciones no disponibles", template)
         self.assertNotIn("team.js", template)
 
 
