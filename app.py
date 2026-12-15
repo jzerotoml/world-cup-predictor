@@ -1,14 +1,29 @@
 import math
+import os
 
 from flask import Flask, request, jsonify, render_template
-from flask_cors import CORS
 import pandas as pd
 from werkzeug.exceptions import BadRequest
 from simulador import simular_goles
 from simulador import calcular_probabilidades
 
+
+def parse_boolean_env(value):
+    if value is None:
+        return False
+    return value.strip().lower() in {"1", "true", "yes", "on"}
+
+
 app = Flask(__name__)
-CORS(app)
+app.config["DEBUG"] = parse_boolean_env(os.getenv("FLASK_DEBUG"))
+
+
+@app.after_request
+def add_security_headers(response):
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["X-Frame-Options"] = "DENY"
+    return response
 
 # Cargar ranking UNA vez
 ranking = pd.read_csv("ranking_mundial_2026.csv")
@@ -191,4 +206,4 @@ def simular():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=app.config["DEBUG"])
