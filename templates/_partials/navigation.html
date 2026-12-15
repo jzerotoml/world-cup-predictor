@@ -1,0 +1,34 @@
+<header class="site-header">
+    <div class="container site-header__inner">
+        <a class="site-brand" href="{{ url_for('index') }}">
+            <img
+                class="site-brand__logo"
+                src="{{ url_for('static', filename='images/fifa-world-cup-2026-logo-footylogos.png') }}"
+                alt="Copa Mundial de la FIFA 2026"
+            >
+            <span>Predictor Copa Mundial 2026</span>
+        </a>
+        <nav class="site-nav" aria-label="Navegación principal">
+            <ul class="site-nav__list">
+                <li>
+                    <a
+                        class="nav-link"
+                        href="{{ url_for('index') }}"
+                        {% if request.endpoint == 'index' %}aria-current="page"{% endif %}
+                    >Inicio</a>
+                </li>
+                <li>
+                    <a
+                        class="nav-link"
+                        href="{{ url_for('predictions') }}#simulador"
+                        {% if request.endpoint == 'predictions' %}aria-current="page"{% endif %}
+                    >Simulador</a>
+                </li>
+                <li><span class="nav-item--unavailable" aria-disabled="true">Selecciones (no disponible)</span></li>
+                <li><span class="nav-item--unavailable" aria-disabled="true">Grupos (no disponible)</span></li>
+                <li><span class="nav-item--unavailable" aria-disabled="true">Estadios (no disponible)</span></li>
+                <li><span class="nav-item--unavailable" aria-disabled="true">Calendario (no disponible)</span></li>
+            </ul>
+        </nav>
+    </div>
+</header>

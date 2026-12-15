@@ -1,0 +1,120 @@
+.site-shell {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+.site-main {
+    flex: 1;
+}
+
+.container {
+    width: calc(100% - var(--page-gutter) - var(--page-gutter));
+    max-width: var(--container-wide);
+    margin-inline: auto;
+}
+
+.container--reading {
+    max-width: var(--container-reading);
+}
+
+.container--content {
+    max-width: var(--container-content);
+}
+
+.main-teams {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    padding-block: var(--space-12);
+}
+
+.section {
+    padding-block: var(--space-12);
+}
+
+.section-heading {
+    margin: 0 0 var(--space-4);
+    color: var(--color-text);
+    font-size: clamp(var(--font-size-xl), 4vw, var(--font-size-2xl));
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    text-align: center;
+}
+
+.section-intro {
+    max-width: 48rem;
+    margin: 0 auto var(--space-8);
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.site-header {
+    position: relative;
+    z-index: 2;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+}
+
+.site-header__inner {
+    display: flex;
+    min-height: 6rem;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    padding-block: var(--space-3);
+}
+
+.site-brand {
+    display: inline-flex;
+    min-width: 0;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--color-text);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    text-decoration: none;
+}
+
+.site-brand:hover {
+    color: var(--color-text);
+}
+
+.site-brand__logo {
+    display: block;
+    width: 3.5rem;
+    height: auto;
+    flex: 0 0 auto;
+}
+
+.site-nav {
+    min-width: 0;
+}
+
+.site-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--space-1) var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@media (max-width: 37.5rem) {
+    .site-header__inner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .site-nav {
+        width: 100%;
+    }
+
+    .site-nav__list {
+        justify-content: flex-start;
+    }
+}

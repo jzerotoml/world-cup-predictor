@@ -16,6 +16,7 @@ class ResourceParser(HTMLParser):
         super().__init__()
         self.resources = []
         self.links = []
+        self.active_links = []
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
@@ -28,6 +29,8 @@ class ResourceParser(HTMLParser):
 
         if tag == "a":
             self.links.append(attributes.get("href"))
+            if attributes.get("aria-current") == "page":
+                self.active_links.append(attributes.get("href"))
 
 
 class StaticNavigationTests(unittest.TestCase):
@@ -91,6 +94,31 @@ class StaticNavigationTests(unittest.TestCase):
                         {rule.rule for rule in api.app.url_map.iter_rules()},
                     )
                     self.assertEqual(self.client.get(target).status_code, 200)
+
+    def test_shared_navigation_marks_active_page_and_keeps_unfinished_items_inert(self):
+        expected_active_links = {
+            "/": "/",
+            "/predictions": "/predictions#simulador",
+        }
+        for page, active_href in expected_active_links.items():
+            with self.subTest(page=page):
+                response, parser = self.parse_page(page)
+                html = response.get_data(as_text=True)
+                self.assertEqual(parser.active_links, [active_href])
+                self.assertIn('aria-label="Navegación principal"', html)
+                for label in ("Inicio", "Simulador", "Selecciones", "Grupos", "Calendario"):
+                    self.assertIn(label, html)
+                for label in ("Grupos", "Estadios", "Calendario"):
+                    self.assertRegex(
+                        html,
+                        rf'<span class="nav-item--unavailable" aria-disabled="true">{label} \(no disponible\)</span>',
+                    )
+
+    def test_all_page_templates_extend_the_shared_base(self):
+        for name in ("index.html", "predictions.html", "teams.html"):
+            with self.subTest(template=name):
+                template = (ROOT / "templates" / name).read_text(encoding="utf-8")
+                self.assertIn('{% extends "base.html" %}', template)
 
     def test_rendered_pages_do_not_reference_obsolete_paths(self):
         obsolete_references = (

@@ -1,44 +1,44 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Predictor de la Copa Mundial</title>
+{% extends "base.html" %}
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-</head>
-<body
-    class="predictions"
-    data-teams-url="{{ url_for('equipos_disponibles') }}"
-    data-simulate-url="{{ url_for('simular') }}"
->
+{% block title %}Predictor de la Copa Mundial{% endblock %}
+{% block body_class %}page-predictions{% endblock %}
+{% block main_class %}main-predictions{% endblock %}
+{% block body_attributes %}data-teams-url="{{ url_for('equipos_disponibles') }}" data-simulate-url="{{ url_for('simular') }}"{% endblock %}
 
-    <div class="app">
+{% block content %}
+    <section class="prediction-panel" id="simulador" aria-labelledby="prediction-title">
+        <h1 id="prediction-title">Predictor de la Copa Mundial</h1>
+        <h2 class="section-heading">Selecciona las selecciones</h2>
 
-        <h1 class="predictions">Predictor de la Copa Mundial</h1>
+        <div class="prediction-form">
+            <div>
+                <label class="form-label" for="teamA">Selección 1</label>
+                <select class="form-control" id="teamA" disabled>
+                    <option value="" disabled selected>Selecciona la selección 1</option>
+                </select>
+            </div>
 
-        <h3>Selecciona las selecciones</h3>
+            <div>
+                <label class="form-label" for="teamB">Selección 2</label>
+                <select class="form-control" id="teamB" disabled>
+                    <option value="" disabled selected>Selecciona la selección 2</option>
+                </select>
+            </div>
 
-        <select id="teamA" disabled>
-            <option value="" disabled selected>Selecciona la selección 1</option>
-        </select>
+            <button class="button button--primary" id="predictButton" type="button" onclick="simular()" disabled>
+                Simular partido
+            </button>
+        </div>
 
-        <select id="teamB" disabled>
-            <option value="" disabled selected>Selecciona la selección 2</option>
-        </select>
+        <div class="status-message" id="teamsStatus" role="status" aria-live="polite"></div>
+        <div id="resultado" role="status" aria-live="polite"></div>
+    </section>
+{% endblock %}
 
-        <button id="predictButton" onclick="simular()" disabled>Simular partido</button>
-
-        <div id="teamsStatus" role="status" aria-live="polite"></div>
-        <div id="resultado"></div>
-
-    </div>
-
-    <footer>
+{% block footer_extra %}
     <a href="{{ url_for('index') }}">Volver a página principal</a>
-    </footer>
+{% endblock %}
 
+{% block scripts %}
     <script src="{{ url_for('static', filename='script.js') }}"></script>
-
-</body>
-</html>
+{% endblock %}
