@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>World Cup Predictor</title>
+    <title>Predictor de la Copa Mundial</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
 </head>
@@ -15,19 +15,19 @@
 
     <div class="app">
 
-        <h1 class="predictions">World Cup Predictor</h1>
+        <h1 class="predictions">Predictor de la Copa Mundial</h1>
 
-        <h3>Select Teams</h3>
+        <h3>Selecciona las selecciones</h3>
 
         <select id="teamA" disabled>
-            <option value="" disabled selected>Choose Team 1</option>
+            <option value="" disabled selected>Selecciona la selección 1</option>
         </select>
 
         <select id="teamB" disabled>
-            <option value="" disabled selected>Choose Team 2</option>
+            <option value="" disabled selected>Selecciona la selección 2</option>
         </select>
 
-        <button id="predictButton" onclick="simular()" disabled>Predict</button>
+        <button id="predictButton" onclick="simular()" disabled>Simular partido</button>
 
         <div id="teamsStatus" role="status" aria-live="polite"></div>
         <div id="resultado"></div>
