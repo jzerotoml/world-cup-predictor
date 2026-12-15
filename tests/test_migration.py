@@ -19,7 +19,7 @@ DATASET_HASHES = {
     "data/processed/jugadores_con_nacion.json":
         "5ba8fa0c4f6bd65f588c1fd42b5973b8607241b2f63f93ae9467eab9632a3389",
     "data/raw/results.csv":
-        "01803f670e89d6f7a0a006cee1fe8b3e3158ec027fcc1456879ead21f9e34e79",
+        "04b24a9197a6bc73659fc4035ca414fcf78b210b93702ebd98d98ddb9abc582c",
     "data/raw/goalscorers.csv":
         "db059aaad64e3001f884261725d26b70f07fcc148d03846dbb136c55d53dd364",
     "data/raw/shootouts.csv":
