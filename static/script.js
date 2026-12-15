@@ -63,10 +63,7 @@ async function simular() {
         const equipo_b = document.getElementById("teamB").value;
 
         if (!equipo_a || !equipo_b || equipo_a === equipo_b) {
-
-            document.getElementById("resultado").innerHTML =
-                "Please select two different teams.";
-
+            renderTextResult("Please select two different teams.");
             return;
         }
 
@@ -86,29 +83,58 @@ async function simular() {
 
         const data = await response.json();
 
-        document.getElementById("resultado").innerHTML = `
-            <h3>Prediction Result</h3>
-
-            <p>
-                <strong>${data.equipo_a}</strong>
-                ${data.goles_a}
-                -
-                ${data.goles_b}
-                <strong>${data.equipo_b}</strong>
-            </p>
-
-            <p>Winner: ${data.resultado}</p>
-
-            <p>${data.equipo_a}: ${(data.prob_a * 100).toFixed(1)}%</p>
-            <p>Draw: ${(data.prob_empate * 100).toFixed(1)}%</p>
-            <p>${data.equipo_b}: ${(data.prob_b * 100).toFixed(1)}%</p>
-        `;
+        renderPredictionResult(data);
 
     } catch (error) {
 
         console.error(error);
 
-        document.getElementById("resultado").innerHTML =
-            "Error connecting to server.";
+        renderTextResult("Error connecting to server.");
     }
+}
+
+function appendParagraph(parent, text, strongText) {
+    const paragraph = document.createElement("p");
+
+    if (strongText !== undefined) {
+        const strong = document.createElement("strong");
+        strong.textContent = strongText;
+        paragraph.appendChild(strong);
+        paragraph.appendChild(document.createTextNode(text));
+    } else {
+        paragraph.textContent = text;
+    }
+
+    parent.appendChild(paragraph);
+}
+
+function renderTextResult(text) {
+    const result = document.getElementById("resultado");
+    result.replaceChildren();
+    appendParagraph(result, text);
+}
+
+function renderPredictionResult(data) {
+    const result = document.getElementById("resultado");
+    result.replaceChildren();
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Prediction Result";
+    result.appendChild(heading);
+
+    appendParagraph(
+        result,
+        ` ${data.goles_a} - ${data.goles_b} `,
+        data.equipo_a
+    );
+
+    const scoreParagraph = result.lastElementChild;
+    const teamB = document.createElement("strong");
+    teamB.textContent = data.equipo_b;
+    scoreParagraph.appendChild(teamB);
+
+    appendParagraph(result, `Winner: ${data.resultado}`);
+    appendParagraph(result, `${data.equipo_a}: ${(data.prob_a * 100).toFixed(1)}%`);
+    appendParagraph(result, `Draw: ${(data.prob_empate * 100).toFixed(1)}%`);
+    appendParagraph(result, `${data.equipo_b}: ${(data.prob_b * 100).toFixed(1)}%`);
 }
