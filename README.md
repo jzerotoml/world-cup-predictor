@@ -2,130 +2,273 @@
 
 ![Python](https://img.shields.io/badge/Python-3.13-blue)
 ![Flask](https://img.shields.io/badge/Framework-Flask-black)
-![Tests](https://img.shields.io/badge/tests-61%20passing-brightgreen)
-![Model](https://img.shields.io/badge/model-Elo-orange)
+![Tests](https://img.shields.io/badge/tests-62%20passing-brightgreen)
+![Model](https://img.shields.io/badge/Model-Elo-orange)
+![Azure](https://img.shields.io/badge/Cloud-Microsoft%20Azure-0078D4)
+![Deployment](https://img.shields.io/badge/Deployment-GitHub%20Actions-2088FF)
 
-World Cup 2026 Predictor es una aplicación educativa de simulación y estimación probabilística de partidos de fútbol. Utiliza ratings Elo, una probabilidad heurística de empate y reglas estocásticas para generar un marcador posible.
+A web-based football prediction application that uses Elo ratings, probabilistic modeling, and stochastic match simulations to estimate match outcomes between the 48 national teams in its operational ranking.
 
-El sistema es un modelo matemático, probabilístico y heurístico. No es un modelo entrenado de Machine Learning y no declara métricas de precisión predictiva.
+Developed as an independent educational and research project.
 
-## Funcionalidades actuales
+## 🌐 Live Demo
 
-- Inicio editorial con explicación breve del proyecto.
-- Predictor de partidos entre las 48 selecciones del ranking operativo.
-- Probabilidades de victoria, empate y victoria del equipo visitante.
-- Marcador simulado y visualización de probabilidades.
-- Página de Metodología con explicación del modelo y sus limitaciones.
-- Interfaz en español, responsive y con navegación accesible.
-- API Flask con validación estructurada de entradas.
+**[Launch World Cup 2026 Predictor](YOUR_AZURE_APP_URL)**
 
-El alcance funcional de v1.0.0 está limitado a Inicio, Predictor y Metodología. Ranking Elo, Calendario y Sedes no son páginas de la interfaz actual.
+The application is hosted on Microsoft Azure App Service and deployed automatically through GitHub Actions.
 
-## Capturas y referencias visuales
+No installation or registration is required.
 
-Las referencias aprobadas se encuentran en [`docs/design/references/`](docs/design/references/). Son documentación visual y no se sirven directamente en la aplicación.
+## How to Use
 
-## Stack tecnológico
+1. Open the live application.
+2. Navigate to the Predictor page.
+3. Select two different national teams.
+4. Click the simulation button.
+5. Explore the simulated score and the probabilities of each possible match outcome.
+6. Run additional simulations to explore different possible results.
 
-| Área | Tecnología |
+Visit the Methodology page to learn how the mathematical model works, including its assumptions, equations, and limitations.
+
+The application interface is currently available in Spanish.
+
+## Features
+
+- Match simulation between 48 national teams.
+- Elo-based probability estimation.
+- Home win, draw, and away win probabilities.
+- Stochastic score generation.
+- Visual probability distribution.
+- Technical methodology page.
+- Responsive and accessible user interface.
+- Persistent navigation across pages.
+- REST-style HTTP API with structured input validation.
+- Automated cloud deployment.
+- Automated regression and data integrity tests.
+
+The application consists of three main pages: Home, Predictor, and Methodology.
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.13
+- Git
+- pip
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/jzerotoml/world-cup-predictor.git
+cd world-cup-predictor
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate the virtual environment using the appropriate command for your operating system.
+
+**Windows — Git Bash**
+
+```bash
+source .venv/Scripts/activate
+```
+
+**Windows — PowerShell**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**Linux / macOS**
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Optional data engineering dependencies are available in `requirements-data.txt`.
+
+The web application does not require PostgreSQL.
+
+### 4. Run the Application
+
+```bash
+python -m flask --app app run
+```
+
+Open the following address in your browser:
+
+http://127.0.0.1:5000
+
+For local development with automatic reloading:
+
+```bash
+python -m flask --app app run --debug
+```
+
+The Flask development server is intended for local development only.
+
+## Technology Stack
+
+| Layer | Technology |
 |---|---|
+| Programming Language | Python 3.13 |
 | Backend | Flask 3.1.3 |
-| Templates | Jinja2 3.1.6 |
-| Frontend | HTML semántico, CSS nativo y JavaScript nativo |
-| Datos | pandas 3.1.2 y archivos CSV/JSON/PDF |
-| Pruebas | `unittest` y Flask test client |
-| Runtime recomendado | Python 3.13 |
+| Template Engine | Jinja2 3.1.6 |
+| Frontend | HTML, CSS, JavaScript |
+| Data Processing | pandas 3.1.2 |
+| Data Storage | CSV, JSON, PDF |
+| Testing | unittest, Flask Test Client |
+| Version Control | Git, GitHub |
+| Deployment Automation | GitHub Actions |
+| Cloud Infrastructure | Microsoft Azure App Service |
 
-No se utilizan frameworks frontend ni dependencias JavaScript externas.
+The frontend uses native web technologies without external JavaScript frameworks or libraries.
 
-## Arquitectura del repositorio
+## Repository Architecture
 
 ```text
 world-cup-predictor/
-├── app.py                         # Flask, páginas y API
-├── simulador.py                   # Probabilidades y simulación de goles
-├── simulador_grupos.py            # Utilidad experimental independiente
-├── data/                          # Baselines y datasets históricos
-├── docs/                          # Documentación técnica y diseño
-├── scripts/                       # Utilidades independientes
-├── static/                        # CSS, JavaScript, hero y banderas
-├── templates/                     # Layout y páginas Jinja2
-├── tests/                         # Regresión, seguridad y contratos
-├── requirements.txt
-└── CHANGELOG.md
+├── .github/
+│   └── workflows/             # Deployment automation
+├── data/                      # Baselines and historical datasets
+├── docs/                      # Technical and design documentation
+├── scripts/                   # Independent utilities
+├── static/                    # CSS, JavaScript and visual assets
+├── templates/                 # Jinja2 layouts and pages
+├── tests/                     # Automated regression tests
+├── app.py                     # Flask application and HTTP API
+├── simulador.py               # Probability and score simulation
+├── simulador_grupos.py         # Experimental group simulation utility
+├── requirements.txt           # Application dependencies
+├── requirements-data.txt      # Optional data engineering dependencies
+├── CHANGELOG.md
+└── README.md
 ```
 
-`templates/base.html` carga `styles.css` como punto de entrada y los módulos CSS en orden: `tokens.css`, `base.css`, `layout.css`, `components.css` y la hoja específica de cada página. Navbar y footer se reutilizan mediante `{% include %}`. La documentación está en [`docs/design/design-system.md`](docs/design/design-system.md).
+### Frontend Architecture
 
-## Fundamentos matemáticos
+The application uses a shared Jinja2 layout with reusable navigation and footer components.
 
-### Rating Elo
+Its modular CSS architecture separates design tokens, base styles, layouts, reusable components, and page-specific styles.
 
-El predictor utiliza el rating Elo operativo almacenado en `data/baselines/ranking_mundial_2026.csv`. Para dos equipos A y B, la expectativa de A es:
+Additional documentation is available in the [Design System](docs/design/design-system.md).
+
+Approved visual references are available in [docs/design/references/](docs/design/references/). These are design documentation assets rather than resources served directly by the application.
+
+## Mathematical Model
+
+The predictor is a mathematical, probabilistic, and heuristic model.
+
+It is not a trained Machine Learning model and does not claim validated predictive accuracy.
+
+### Elo Rating System
+
+The application uses the operational Elo ratings stored in:
+
+`data/baselines/ranking_mundial_2026.csv`
+
+For two teams, A and B, the expected score of team A is calculated as:
 
 ```text
 E_A = 1 / (1 + 10^((R_B - R_A) / 400))
 ```
 
-En la aplicación web estos ratings se cargan al iniciar Flask. La simulación no actualiza el ranking.
+Where:
 
-### Probabilidades de resultado
+- `R_A` is the Elo rating of team A.
+- `R_B` is the Elo rating of team B.
+- `E_A` is the expected score of team A.
 
-El código calcula `prob_a = E_A` y `prob_b = 1 - prob_a`. La probabilidad heurística de empate es:
+The ratings are loaded when the Flask application starts.
+
+Individual match simulations do not update the Elo rankings.
+
+### Outcome Probabilities
+
+The initial quantities are calculated as:
 
 ```text
-empate = 0.12 + (1 - abs(prob_a - prob_b)) * 0.18
+prob_a = E_A
+prob_b = 1 - prob_a
 ```
 
-Las tres cantidades se normalizan dividiéndolas por su suma. El endpoint `/simular` devuelve `prob_a`, `prob_empate` y `prob_b`.
+A heuristic draw probability is introduced using:
 
-### Simulación de goles
-
-Se selecciona aleatoriamente victoria, empate o derrota con las probabilidades normalizadas. La diferencia absoluta de Elo fija un margen máximo de 1, 2, 3 o 4 goles según cuatro rangos. En empate se elige un marcador común entre 0 y 3 con pesos `[30, 45, 20, 5]`. Para el equipo perdedor se eligen 0, 1 o 2 goles con pesos `[60, 30, 10]`, y el ganador recibe un margen entero entre 1 y el máximo correspondiente.
-
-La aleatoriedad no utiliza una semilla registrada, por lo que una simulación individual no es reproducible solo con los ratings.
-
-## Fuentes de datos
-
-El ranking operativo contiene 48 selecciones y el ranking secundario 284. El repositorio también conserva resultados históricos, goleadores, tandas de penaltis, nombres anteriores y registros de jugadores. El inventario y sus consumidores están documentados en [`docs/DATASETS.md`](docs/DATASETS.md).
-
-La procedencia exacta, fecha de corte y derechos de redistribución de varios datasets requieren verificación adicional; no se asumen licencias no documentadas.
-
-## Supuestos y limitaciones
-
-- El baseline Elo no ha sido sometido a una evaluación retrospectiva completa.
-- El empate y la distribución de goles son heurísticos.
-- No se han evaluado métricas de precisión, calibración o rendimiento predictivo.
-- La simulación de torneo y la integración del simulador de grupos no forman parte de la interfaz web.
-- La aplicación local utiliza el servidor de desarrollo de Flask; una publicación requiere infraestructura WSGI y proxy HTTPS mantenidos.
-
-## Instalación y ejecución local
-
-Requisitos: Python 3.13 y Git.
-
-```bash
-git clone https://github.com/jzerotoml/world-cup-predictor.git
-cd world-cup-predictor
-python -m venv .venv
-python -m pip install -r requirements.txt
-python app.py
+```text
+draw = 0.12 + (1 - abs(prob_a - prob_b)) * 0.18
 ```
 
-En Windows PowerShell activa el entorno con `.venv\Scripts\Activate.ps1`; en Linux/macOS usa `source .venv/bin/activate`. Abre `http://127.0.0.1:5000`. La aplicación web no requiere PostgreSQL.
+The three quantities are then normalized by dividing each one by their sum.
 
-Las dependencias opcionales de ingeniería de datos están en `requirements-data.txt`.
+This produces the final probability distribution for:
 
-## Rutas y API
+- Team A victory.
+- Draw.
+- Team B victory.
 
-| Método | Ruta | Descripción |
+The `/simular` endpoint returns these values through `prob_a`, `prob_empate`, and `prob_b`.
+
+### Stochastic Score Simulation
+
+A match outcome is randomly selected according to the normalized probability distribution.
+
+The absolute Elo rating difference determines a maximum winning margin of one, two, three, or four goals.
+
+For draws, a shared score between zero and three goals is selected using the following weights:
+
+```text
+Goals:    [0, 1, 2, 3]
+Weights:  [30, 45, 20, 5]
+```
+
+For decisive matches, the losing team's score is selected using:
+
+```text
+Goals:    [0, 1, 2]
+Weights:  [60, 30, 10]
+```
+
+The winning team receives an additional integer goal margin between one and the maximum margin determined by the Elo difference.
+
+The random seed is not recorded. Consequently, individual match simulations cannot be reproduced using the Elo ratings alone.
+
+## Data Sources
+
+The operational ranking contains 48 national teams, while the secondary ranking contains 284 teams.
+
+The repository also preserves historical datasets containing:
+
+- International match results.
+- Goalscorers.
+- Penalty shootouts.
+- Former national team names.
+- Player records.
+
+The dataset inventory and its consumers are documented in [docs/DATASETS.md](docs/DATASETS.md).
+
+The exact provenance, cutoff dates, and redistribution rights of several historical datasets require further verification. No undocumented data licenses are assumed.
+
+## API Reference
+
+| Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | Inicio |
-| GET | `/predictions` | Predictor |
-| GET | `/methodology` | Metodología |
-| GET | `/teams` | Catálogo canónico de selecciones |
-| POST | `/simular` | Probabilidades y marcador simulado |
+| GET | `/` | Home page |
+| GET | `/predictions` | Match predictor |
+| GET | `/methodology` | Technical methodology |
+| GET | `/teams` | Canonical national team catalog |
+| POST | `/simular` | Outcome probabilities and simulated score |
 
-Ejemplo:
+### Example Request
 
 ```bash
 curl -X POST http://127.0.0.1:5000/simular \
@@ -133,32 +276,105 @@ curl -X POST http://127.0.0.1:5000/simular \
   -d '{"equipo_a":"Spain","equipo_b":"Brazil"}'
 ```
 
-## Pruebas
+The API validates team selections and rejects invalid requests, including simulations between identical teams.
+
+## Testing
+
+Run the complete automated test suite:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-La suite cubre integridad de baselines y datasets, probabilidades, validación API, catálogo de equipos, navegación, seguridad, localización, migración y simulación de grupos.
+The project currently includes 62 passing automated tests covering:
 
-## Despliegue en Azure
+- Baseline and dataset integrity.
+- Probability calculations.
+- API contracts and input validation.
+- National team catalog.
+- Navigation and localization.
+- Security.
+- Data migration.
+- Group simulation.
+- Frontend regression checks.
 
-El repositorio contiene un workflow de GitHub Actions en `.github/workflows/main_world-cup-predictor.yml` configurado para construir y desplegar a Azure Web App cuando se ejecuta sobre `main`. Depende de secretos e infraestructura de Azure; su presencia no constituye una publicación de v0.3.0. El despliegue debe revisarse y autorizarse por separado.
+## Cloud Deployment
+
+The application is deployed on Microsoft Azure App Service using GitHub Actions.
+
+The deployment workflow is located at:
+
+`.github/workflows/main_world-cup-predictor.yml`
+
+### Deployment Workflow
+
+```mermaid
+flowchart LR
+    A[Local Development] --> B[Git Commit]
+    B --> C[GitHub]
+    C --> D[Pull Request]
+    D --> E[Merge to main]
+    E --> F[GitHub Actions]
+    F --> G[Build and Deployment]
+    G --> H[Azure App Service]
+```
+
+Changes merged into the `main` branch trigger the configured deployment workflow.
+
+Azure provides the managed application hosting environment, while GitHub Actions handles build and deployment automation.
+
+Deployment requires the corresponding Azure infrastructure and repository authentication configuration.
+
+## Assumptions and Limitations
+
+- The Elo baseline has not undergone a comprehensive retrospective evaluation.
+- Draw probabilities and goal distributions are heuristic.
+- Predictive accuracy, calibration, and statistical performance metrics have not been evaluated.
+- Individual simulated results represent possible outcomes rather than guaranteed predictions.
+- Random seeds are not recorded.
+- Tournament-wide simulation and the experimental group simulator are not integrated into the web interface.
+- Several historical datasets require further provenance and licensing verification.
+
+This application is intended for educational and research purposes.
 
 ## Roadmap
 
-- Mantener y validar la base estadística existente.
-- Verificar procedencia y licencias de datasets históricos.
-- Evaluar retrospectivamente probabilidades y calibración.
-- Considerar mejoras del modelo solo después de definir un protocolo de evaluación.
-- Ampliar funcionalidades fuera de Inicio, Predictor y Metodología solo mediante tareas autorizadas.
+Future work may include:
 
-## Licencias, atribuciones y autoría
+- Retrospective evaluation of the mathematical model.
+- Probability calibration and statistical validation.
+- Verification of historical dataset provenance and licensing.
+- Reproducible simulation experiments.
+- Model improvements based on a defined evaluation protocol.
+- Further improvements to deployment automation and application performance.
 
-Es un proyecto educativo y de investigación independiente, no afiliado ni respaldado por FIFA.
+The current functional scope remains focused on Home, Predictor, and Methodology.
 
-Las banderas SVG locales proceden de [`lipis/flag-icons`](https://github.com/lipis/flag-icons) y conservan su licencia MIT en `static/images/flags/LICENSE.flag-icons.txt`. Los derechos de redistribución de los datasets históricos deben verificarse antes de cualquier distribución pública.
+## Version History
 
-Autor: **Jonathan Gutiérrez**, estudiante de Ingeniería de Sistemas y Computación en la Universidad Tecnológica de Panamá (UTP).
+See [CHANGELOG.md](CHANGELOG.md) for release history, technical improvements, and documented changes.
 
-GitHub: [jzerotoml](https://github.com/jzerotoml)
+## License and Acknowledgments
+
+This is an independent educational and research project. It is not affiliated with or endorsed by FIFA.
+
+Local SVG flags are provided by [lipis/flag-icons](https://github.com/lipis/flag-icons) under the MIT License.
+
+The corresponding license is preserved in:
+
+[static/images/flags/LICENSE.flag-icons.txt](static/images/flags/LICENSE.flag-icons.txt)
+
+Historical datasets may be subject to separate licensing and redistribution restrictions.
+
+## Author
+
+**Jonathan Gutiérrez**
+
+Systems and Computer Engineering Student  
+Universidad Tecnológica de Panamá (UTP)
+
+[GitHub](https://github.com/jzerotoml)
+
+---
+
+Built with Python, mathematics, and curiosity.
