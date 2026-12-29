@@ -77,10 +77,10 @@ class LocalizationTests(unittest.TestCase):
 
         for text in (
             "Copa Mundial de la FIFA",
-            "Selecciones participantes",
-            "Grupos",
-            "Estadios",
+            "Simula partidos",
+            "Ranking Elo",
             "Calendario",
+            "Sedes",
         ):
             self.assertIn(text, landing)
 
@@ -152,9 +152,19 @@ class LocalizationTests(unittest.TestCase):
         predictions = (ROOT / "templates" / "predictions.html").read_text(
             encoding="utf-8"
         )
+        shared_templates = "\n".join(
+            path.read_text(encoding="utf-8")
+            for path in (
+                ROOT / "templates" / "base.html",
+                ROOT / "templates" / "components" / "footer.html",
+            )
+        )
         for text in ("España", "México", "Inglaterra", "análisis", "selección"):
             self.assertTrue(
-                text in script or text in landing or text in predictions
+                text in script
+                or text in landing
+                or text in predictions
+                or text in shared_templates
             )
 
     def test_dynamic_content_uses_safe_dom_manipulation(self):
