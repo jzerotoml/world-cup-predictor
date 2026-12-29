@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Metodología | World Cup Predictor 2026{% endblock %}
+{% block body_class %}methodology{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/methodology.css') }}">{% endblock %}
+{% block content %}
+<main class="methodology-page">
+    <article class="methodology-content">
+        <header class="methodology-header">
+            <p class="eyebrow"><span aria-hidden="true">//</span> Transparencia del modelo</p>
+            <h1>Metodología</h1>
+            <p>Una explicación del modelo estadístico que alimenta el Predictor de la Copa Mundial 2026.</p>
+        </header>
+
+        <section aria-labelledby="objective-title">
+            <h2 id="objective-title">1. Objetivo del predictor</h2>
+            <p>El predictor estima probabilidades de victoria, empate y derrota para un enfrentamiento entre dos selecciones y genera un marcador simulado. Sus resultados son probabilísticos: no constituyen una predicción garantizada ni una métrica de precisión evaluada.</p>
+        </section>
+
+        <section aria-labelledby="data-title">
+            <h2 id="data-title">2. Fuentes y preparación de datos</h2>
+            <p>La aplicación web utiliza el ranking operativo <code>data/baselines/ranking_mundial_2026.csv</code>, con 48 selecciones y los campos <code>team</code> y <code>elo</code>. El repositorio conserva además un ranking secundario y datasets históricos para usos experimentales y de ingeniería de datos.</p>
+            <p>El ranking operativo se carga una vez al iniciar Flask. Los nombres canónicos se mantienen separados de sus etiquetas localizadas en español.</p>
+        </section>
+
+        <section aria-labelledby="elo-title">
+            <h2 id="elo-title">3. Sistema de clasificación Elo</h2>
+            <p>Para un partido entre los equipos A y B, el código calcula la expectativa de A a partir de la diferencia entre sus ratings:</p>
+            <div class="equation" role="math" aria-label="E A igual a uno dividido por uno más diez elevado a la diferencia entre R B y R A dividido por cuatrocientos">
+                E<sub>A</sub> = <span class="fraction"><span>1</span><span>1 + 10<sup>(R<sub>B</sub> − R<sub>A</sub>) / 400</sup></span></span>
+            </div>
+            <p>Un rating mayor para A aumenta <code>E<sub>A</sub></code>. En la aplicación, estos ratings ya están presentes en el baseline operativo; la ruta web no recalcula ni actualiza el ranking durante una simulación.</p>
+        </section>
+
+        <section aria-labelledby="simulation-title">
+            <h2 id="simulation-title">4. Modelo matemático de simulación</h2>
+            <p><code>simulador.py</code> obtiene primero las probabilidades de resultado. Después utiliza selecciones aleatorias ponderadas para elegir ganador o empate y para generar goles.</p>
+            <p>La diferencia absoluta de Elo determina un margen máximo:</p>
+            <table>
+                <caption>Margen máximo según diferencia de rating</caption>
+                <thead><tr><th scope="col">Diferencia</th><th scope="col">Margen máximo</th></tr></thead>
+                <tbody>
+                    <tr><td>Menor que 50</td><td>1</td></tr>
+                    <tr><td>50 a menor que 120</td><td>2</td></tr>
+                    <tr><td>120 a menor que 220</td><td>3</td></tr>
+                    <tr><td>220 o más</td><td>4</td></tr>
+                </tbody>
+            </table>
+            <p>En un empate, ambos equipos reciben el mismo número de goles, elegido entre 0 y 3 con pesos 30, 45, 20 y 5. Cuando hay ganador, los goles del perdedor se eligen entre 0, 1 y 2 con pesos 60, 30 y 10; el ganador recibe además un margen entero entre 1 y el máximo correspondiente.</p>
+        </section>
+
+        <section aria-labelledby="probabilities-title">
+            <h2 id="probabilities-title">5. Cálculo de probabilidades</h2>
+            <p>El código calcula inicialmente:</p>
+            <div class="equation" role="math" aria-label="probabilidad de A igual a uno dividido por uno más diez elevado a la diferencia de Elo dividido por cuatrocientos">
+                P<sub>A</sub> = <span class="fraction"><span>1</span><span>1 + 10<sup>(Elo<sub>B</sub> − Elo<sub>A</sub>) / 400</sup></span></span>
+            </div>
+            <p>La probabilidad de B es <code>1 − P<sub>A</sub></code>. La probabilidad heurística de empate se calcula como:</p>
+            <div class="equation" role="math" aria-label="empate igual a cero coma doce más uno menos el valor absoluto de probabilidad A menos probabilidad B por cero coma dieciocho">
+                P<sub>empate</sub> = 0.12 + (1 − |P<sub>A</sub> − P<sub>B</sub>|) × 0.18
+            </div>
+            <p>Las tres cantidades se suman y cada una se divide por ese total para entregar probabilidades normalizadas al endpoint <code>/simular</code>.</p>
+        </section>
+
+        <section aria-labelledby="interpretation-title">
+            <h2 id="interpretation-title">6. Interpretación de resultados</h2>
+            <p>Las probabilidades expresan la distribución estimada por este baseline para el enfrentamiento solicitado. El marcador es una realización aleatoria compatible con el resultado seleccionado; repetir la simulación puede producir otro marcador.</p>
+        </section>
+
+        <section aria-labelledby="limits-title">
+            <h2 id="limits-title">7. Supuestos y limitaciones</h2>
+            <ul>
+                <li>El rating Elo operativo es un baseline protegido y su procedencia exacta requiere verificación adicional.</li>
+                <li>La probabilidad de empate y las reglas de goles son heurísticas.</li>
+                <li>La simulación usa aleatoriedad sin registrar una semilla; un resultado individual no es reproducible solo a partir de los ratings.</li>
+                <li>No se han declarado ni evaluado métricas de precisión predictiva.</li>
+                <li>La aplicación no es un modelo entrenado de Machine Learning.</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="repro-title">
+            <h2 id="repro-title">8. Reproducibilidad y transparencia</h2>
+            <p>El código del cálculo está disponible en <code>simulador.py</code>, mientras que la validación de entrada y el contrato HTTP están en <code>app.py</code>. Las pruebas automatizadas cubren probabilidades, validación, catálogo, integridad de datos y contratos API.</p>
+        </section>
+
+        <section aria-labelledby="references-title">
+            <h2 id="references-title">9. Referencias y repositorio</h2>
+            <p>La documentación técnica, los baselines y los datasets se encuentran en el repositorio del proyecto. Las fuentes y condiciones de redistribución de algunos datasets históricos permanecen bajo revisión; no se asumen licencias que no estén documentadas.</p>
+            <p><a class="methodology-link" href="https://github.com/jzerotoml/world-cup-predictor">Repositorio en GitHub</a></p>
+        </section>
+    </article>
+</main>
+{% endblock %}

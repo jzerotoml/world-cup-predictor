@@ -65,7 +65,7 @@ class LocalizationTests(unittest.TestCase):
         self.client = api.app.test_client()
 
     def test_html_documents_declare_spanish(self):
-        for path in ("/", "/predictions"):
+        for path in ("/", "/predictions", "/methodology"):
             with self.subTest(path=path):
                 response = self.client.get(path)
                 self.assertEqual(response.status_code, 200)
@@ -182,7 +182,7 @@ class LocalizationTests(unittest.TestCase):
         self.assertIn("appendChild", script)
 
     def test_navigation_remains_functional(self):
-        for path in ("/", "/predictions", "/teams"):
+        for path in ("/", "/predictions", "/methodology", "/teams"):
             with self.subTest(path=path):
                 self.assertEqual(self.client.get(path).status_code, 200)
 

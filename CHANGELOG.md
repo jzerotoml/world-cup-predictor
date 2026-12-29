@@ -17,6 +17,28 @@ The format is based on Keep a Changelog, and the project follows Semantic Versio
 - Match calendar.
 - Public deployment.
 
+## [0.3.0] — UI/UX Redesign (pre-release)
+
+This entry documents the current milestone work. It is not a published release.
+
+### Added
+
+- Modular frontend Design System with shared Jinja2 layout, navigation and footer.
+- Responsive Home and Predictor interfaces with local SVG flags and optimized hero asset.
+- Methodology page documenting the implemented Elo, probability and goal-simulation baseline.
+- Regression coverage for accessible navigation, methodology rendering and frontend resource contracts.
+
+### Changed
+
+- Simplified the functional navigation to Inicio, Predictor and Metodología.
+- Removed obsolete visual resources from the production static tree.
+- Updated README and design documentation to reflect the current implementation.
+
+### Limitations
+
+- This entry does not declare a release or deployment.
+- Predictive accuracy and calibration have not been evaluated.
+
 ## [0.2.0] — Functional Restoration
 
 This version restores and modernizes the original World Cup 2026 Predictor while preserving its legacy statistical methodology and historical datasets.

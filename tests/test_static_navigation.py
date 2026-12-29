@@ -45,9 +45,10 @@ class StaticNavigationTests(unittest.TestCase):
     def test_landing_and_prediction_pages_render(self):
         self.assertEqual(self.client.get("/").status_code, 200)
         self.assertEqual(self.client.get("/predictions").status_code, 200)
+        self.assertEqual(self.client.get("/methodology").status_code, 200)
 
     def test_local_resources_referenced_by_pages_are_accessible(self):
-        for page in ("/", "/predictions"):
+        for page in ("/", "/predictions", "/methodology"):
             with self.subTest(page=page):
                 _, parser = self.parse_page(page)
                 self.assertTrue(parser.resources)
@@ -78,7 +79,7 @@ class StaticNavigationTests(unittest.TestCase):
             self.assertTrue(static_path.is_file(), target)
 
     def test_operational_navigation_links_resolve(self):
-        for page in ("/", "/predictions"):
+        for page in ("/", "/predictions", "/methodology"):
             with self.subTest(page=page):
                 _, parser = self.parse_page(page)
                 self.assertTrue(parser.links)
@@ -93,13 +94,13 @@ class StaticNavigationTests(unittest.TestCase):
                     self.assertEqual(self.client.get(target).status_code, 200)
 
     def test_navigation_matches_v1_scope_and_marks_methodology_pending(self):
-        for page in ("/", "/predictions"):
+        for page in ("/", "/predictions", "/methodology"):
             html = self.client.get(page).get_data(as_text=True)
             with self.subTest(page=page):
                 self.assertIn(">Inicio<", html)
                 self.assertIn(">Predictor<", html)
+                self.assertIn('href="/methodology"', html)
                 self.assertIn("Metodología", html)
-                self.assertIn("Próximamente", html)
                 self.assertNotIn(">Ranking Elo<", html)
                 self.assertNotIn(">Calendario<", html)
                 self.assertNotIn(">Sedes<", html)
@@ -113,6 +114,22 @@ class StaticNavigationTests(unittest.TestCase):
         self.assertIn("initializeNavigation", script)
         self.assertIn("event.key === \"Escape\"", script)
         self.assertIn("tabIndex", script)
+
+    def test_methodology_page_renders_semantic_sections_and_active_navigation(self):
+        response = self.client.get("/methodology")
+        html = response.get_data(as_text=True)
+        self.assertIn('aria-current="page"', html)
+        for heading in (
+            "Objetivo del predictor",
+            "Fuentes y preparación de datos",
+            "Sistema de clasificación Elo",
+            "Modelo matemático de simulación",
+            "Cálculo de probabilidades",
+            "Supuestos y limitaciones",
+        ):
+            self.assertIn(heading, html)
+        self.assertIn('rel="stylesheet"', html)
+        self.assertIn("methodology.css", html)
 
     def test_rendered_pages_do_not_reference_obsolete_paths(self):
         obsolete_references = (

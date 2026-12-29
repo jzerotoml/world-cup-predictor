@@ -1,0 +1,21 @@
+.methodology-page { background: var(--color-secondary); }
+.methodology-content { max-width: 820px; margin: 0 auto; padding: clamp(3rem, 7vw, 6rem) clamp(1rem, 4vw, 2rem); color: var(--color-primary); }
+.methodology-header { padding-bottom: 2.5rem; border-bottom: 1px solid var(--color-border); }
+.methodology-header h1 { margin: 0; color: var(--color-primary); font-size: clamp(2.75rem, 6vw, 5rem); letter-spacing: -0.04em; text-align: left; }
+.methodology-header > p:last-child { max-width: 620px; margin: 1rem 0 0; color: var(--color-muted); font-size: 1.15rem; line-height: 1.6; text-align: left; }
+.methodology-content section { padding: 2.5rem 0; border-bottom: 1px solid var(--color-border); }
+.methodology-content h2 { margin: 0 0 1rem; color: var(--color-primary); font-size: clamp(1.45rem, 3vw, 2rem); text-align: left; }
+.methodology-content p, .methodology-content li { color: var(--color-primary); font-size: 1rem; line-height: 1.7; text-align: left; }
+.methodology-content ul { margin: 1rem 0 0; padding-left: 1.25rem; color: var(--color-primary); list-style: disc; text-align: left; }
+.methodology-content code { padding: .1rem .25rem; color: var(--color-primary); background: var(--color-surface); font-size: .9em; }
+.equation { display: flex; align-items: center; justify-content: center; min-height: 4rem; margin: 1.5rem 0; padding: 1rem; color: var(--color-primary); background: var(--color-surface); font-family: Georgia, serif; font-size: clamp(1.15rem, 3vw, 1.6rem); text-align: center; }
+.fraction { display: inline-flex; flex-direction: column; margin-left: .35rem; vertical-align: middle; text-align: center; }
+.fraction > span:first-child { padding: 0 .5rem .15rem; border-bottom: 1px solid currentColor; }
+.fraction > span:last-child { padding: .15rem .5rem 0; }
+.methodology-content table { width: 100%; margin: 1.5rem 0; border-collapse: collapse; text-align: left; }
+.methodology-content caption { margin-bottom: .75rem; color: var(--color-muted); font-weight: 600; text-align: left; }
+.methodology-content th, .methodology-content td { padding: .75rem; border-bottom: 1px solid var(--color-border); }
+.methodology-content th { color: var(--color-primary); background: var(--color-surface); }
+.methodology-link { color: var(--color-primary); font-weight: 700; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.methodology-link:hover, .methodology-link:focus-visible { color: var(--color-accent); }
+@media (max-width: 600px) { .methodology-content { padding-top: 2.5rem; } .methodology-content section { padding: 2rem 0; } .methodology-content table { display: block; overflow-x: auto; } }
