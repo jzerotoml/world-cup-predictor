@@ -65,7 +65,7 @@ class LocalizationTests(unittest.TestCase):
         self.client = api.app.test_client()
 
     def test_html_documents_declare_spanish(self):
-        for path in ("/", "/predictions"):
+        for path in ("/", "/predictions", "/methodology"):
             with self.subTest(path=path):
                 response = self.client.get(path)
                 self.assertEqual(response.status_code, 200)
@@ -77,10 +77,10 @@ class LocalizationTests(unittest.TestCase):
 
         for text in (
             "Copa Mundial de la FIFA",
-            "Selecciones participantes",
-            "Grupos",
-            "Estadios",
-            "Calendario",
+            "Simulación de partidos",
+            "Modelo de clasificación Elo",
+            "Probabilidades de resultados",
+            "Metodología y transparencia",
         ):
             self.assertIn(text, landing)
 
@@ -152,9 +152,19 @@ class LocalizationTests(unittest.TestCase):
         predictions = (ROOT / "templates" / "predictions.html").read_text(
             encoding="utf-8"
         )
-        for text in ("España", "México", "Inglaterra", "análisis", "selección"):
+        shared_templates = "\n".join(
+            path.read_text(encoding="utf-8")
+            for path in (
+                ROOT / "templates" / "base.html",
+                ROOT / "templates" / "components" / "footer.html",
+            )
+        )
+        for text in ("España", "México", "Inglaterra", "Análisis", "selección"):
             self.assertTrue(
-                text in script or text in landing or text in predictions
+                text in script
+                or text in landing
+                or text in predictions
+                or text in shared_templates
             )
 
     def test_dynamic_content_uses_safe_dom_manipulation(self):
@@ -172,7 +182,7 @@ class LocalizationTests(unittest.TestCase):
         self.assertIn("appendChild", script)
 
     def test_navigation_remains_functional(self):
-        for path in ("/", "/predictions", "/teams"):
+        for path in ("/", "/predictions", "/methodology", "/teams"):
             with self.subTest(path=path):
                 self.assertEqual(self.client.get(path).status_code, 200)
 

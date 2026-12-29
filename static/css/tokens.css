@@ -1,0 +1,21 @@
+:root {
+    --color-primary: #000000;
+    --color-secondary: #ffffff;
+    --color-accent: #c6a76d;
+    --color-surface: #f5f5f5;
+    --color-muted: #737373;
+    --color-border: #e5e5e5;
+    --color-probability-a: #328ee5;
+    --color-probability-draw: #a9adb3;
+    --color-probability-b: #d93636;
+    --color-probability-a-text: #237edb;
+    --color-probability-draw-text: #73777d;
+    --color-probability-b-text: #d63232;
+    --font-sans: "Segoe UI", Arial, sans-serif;
+    --space-1: 0.5rem;
+    --space-2: 1rem;
+    --space-3: 1.5rem;
+    --space-4: 2rem;
+    --content-width: 1200px;
+    --transition-fast: 200ms ease;
+}

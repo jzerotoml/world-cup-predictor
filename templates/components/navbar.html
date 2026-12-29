@@ -1,0 +1,17 @@
+<header class="site-header">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="World Cup Predictor 2026, inicio">
+        <span class="brand-mark" aria-hidden="true">//</span>
+        <span class="brand-name">World Cup<br><strong>Predictor 2026</strong></span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Abrir navegación">
+        <span class="sr-only">Abrir menú</span>
+        <span aria-hidden="true">☰</span>
+    </button>
+
+    <nav id="site-navigation" class="site-navigation" aria-label="Navegación principal">
+        <a class="{% if request.endpoint == 'index' %}is-active{% endif %}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %} href="{{ url_for('index') }}">Inicio</a>
+        <a class="{% if request.endpoint == 'predictions' %}is-active{% endif %}" {% if request.endpoint == 'predictions' %}aria-current="page"{% endif %} href="{{ url_for('predictions') }}">Predictor</a>
+        <a class="{% if request.endpoint == 'methodology' %}is-active{% endif %}" {% if request.endpoint == 'methodology' %}aria-current="page"{% endif %} href="{{ url_for('methodology') }}">Metodología</a>
+    </nav>
+</header>

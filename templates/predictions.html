@@ -1,44 +1,43 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Predictor de la Copa Mundial</title>
+{% extends 'base.html' %}
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-</head>
-<body
-    class="predictions"
-    data-teams-url="{{ url_for('equipos_disponibles') }}"
-    data-simulate-url="{{ url_for('simular') }}"
->
+{% block title %}Predictor de la Copa Mundial{% endblock %}
+{% block body_class %}predictions{% endblock %}
+{% block body_attributes %} data-teams-url="{{ url_for('equipos_disponibles') }}" data-simulate-url="{{ url_for('simular') }}" data-flags-url="{{ url_for('static', filename='images/flags/team-flags.json') }}"{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/predictions.css') }}">{% endblock %}
+{% block content %}
+<main class="simulator-page">
+    <section class="match-hero" aria-labelledby="predictions-title">
+        <div class="match-hero__heading">
+            <p class="eyebrow"><span aria-hidden="true">//</span> Match predictor</p>
+            <h1 id="predictions-title">Simulador de partidos</h1>
+            <p>Selecciona las selecciones y estima el resultado del encuentro mediante nuestro modelo estadístico.</p>
+        </div>
+        <div class="matchup">
+            <div id="teamPanelA" class="team-panel team-panel--a">
+                <div class="team-panel__content">
+                    <h2 id="teamNameA">Selección 1</h2>
+                    <label class="sr-only" for="teamA">Selecciona la selección 1</label>
+                    <select id="teamA" disabled>
+                        <option value="" disabled selected>Selecciona la selección 1</option>
+                    </select>
+                </div>
+            </div>
+            <div class="versus" aria-hidden="true">VS</div>
+            <div id="teamPanelB" class="team-panel team-panel--b">
+                <div class="team-panel__content">
+                    <h2 id="teamNameB">Selección 2</h2>
+                    <label class="sr-only" for="teamB">Selecciona la selección 2</label>
+                    <select id="teamB" disabled>
+                        <option value="" disabled selected>Selecciona la selección 2</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <button id="predictButton" class="button button--primary" type="button" onclick="simular()" disabled>Simular partido <span aria-hidden="true">→</span></button>
+        <div id="teamsStatus" class="simulator-status" role="status" aria-live="polite"></div>
+    </section>
 
-    <div class="app">
-
-        <h1 class="predictions">Predictor de la Copa Mundial</h1>
-
-        <h3>Selecciona las selecciones</h3>
-
-        <select id="teamA" disabled>
-            <option value="" disabled selected>Selecciona la selección 1</option>
-        </select>
-
-        <select id="teamB" disabled>
-            <option value="" disabled selected>Selecciona la selección 2</option>
-        </select>
-
-        <button id="predictButton" onclick="simular()" disabled>Simular partido</button>
-
-        <div id="teamsStatus" role="status" aria-live="polite"></div>
-        <div id="resultado"></div>
-
-    </div>
-
-    <footer>
-    <a href="{{ url_for('index') }}">Volver a página principal</a>
-    </footer>
-
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
-
-</body>
-</html>
+    <section id="resultado" class="results-section" aria-live="polite" aria-label="Resultado de la simulación"></section>
+</main>
+{% endblock %}
+{% block page_scripts %}<script src="{{ url_for('static', filename='script.js') }}"></script>{% endblock %}

@@ -1,101 +1,43 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COPA MUNDIAL DE LA FIFA 2026</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-</head>
+{% extends 'base.html' %}
 
-<body>
-
-    <header>
-        <div class="logo">
-            <img src="{{ url_for('static', filename='images/fifa-world-cup-2026-logo-footylogos.png') }}" alt="Logo Copa Mundial 2026">
+{% block title %}Copa Mundial de la FIFA 2026{% endblock %}
+{% block body_class %}home{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">{% endblock %}
+{% block content %}
+<main>
+    <section class="home-hero" aria-labelledby="home-title">
+        <div class="home-hero__content">
+            <p class="eyebrow"><span aria-hidden="true">//</span> Predictor heurístico</p>
+            <h1 id="home-title">Copa Mundial<br>de la FIFA <span>2026</span></h1>
+            <p class="home-hero__description">Simula partidos, estima probabilidades y analiza el torneo utilizando un modelo estadístico basado en el sistema Elo, probabilidades y simulación de goles.</p>
+            <div class="home-hero__actions">
+                <a class="button button--primary" href="{{ url_for('predictions') }}">Iniciar simulador <span aria-hidden="true">→</span></a>
+                <a class="button button--secondary" href="#funcionalidades">Conocer el proyecto</a>
+            </div>
         </div>
-        <div class="titulo">
-            <h1>COPA MUNDIAL DE LA FIFA 2026</h1>
-            <nav>
-            <a href="{{ url_for('predictions') }}">Selecciones participantes</a>
-            <span aria-disabled="true">Grupos (No disponible)</span>
-            <span aria-disabled="true">Estadios (No disponible)</span>
-            <span aria-disabled="true">Calendario (No disponible)</span>
-            </nav>
+        <div class="home-hero__visual">
+            <img src="{{ url_for('static', filename='images/hero.webp') }}" alt="Balón de fútbol con elementos matemáticos decorativos" width="1672" height="941" fetchpriority="high">
         </div>
-    </header>
+    </section>
 
-    <main>
-        <video autoplay muted loop playsinline id="video-fondo">
-            <source src="{{ url_for('static', filename='videos/video1.mp4') }}" type="video/mp4">
-        </video>
-
-        <div class="contenido">
-            <h2>Predictor de partidos y análisis estadístico</h2>
-            <p>Bienvenido al simulador de la Copa Mundial 2026, una plataforma interactiva que genera partidos mediante un modelo estadístico basado en clasificación Elo, probabilidades y simulación de goles. Este proyecto muestra un sistema de estimación de victorias y marcadores mediante métodos estadísticos precisos.</p>
-            <br>
-            <p>Este proyecto busca recrear el comportamiento de un torneo real utilizando datos y modelos matemáticos para estimar resultados posibles de cada encuentro.
-            </p>
-            
-            <a href="{{ url_for('predictions') }}" class="btn-iniciar">Iniciar</a>
-
-
-
-            <h3>Cómo funciona el simulador</h3>
-            <p>El sistema utiliza tres componentes principales:
-            <ul>
-                <li>Clasificación Elo: mide la fuerza relativa de cada selección</li>
-                <li>Modelo probabilístico: estima victoria, empate o derrota</li>
-                <li>Simulación de goles: genera el marcador final usando distribución estadística</li>
-            </ul>
-            <h3>Objetivo del proyecto</h3>
-            <p>Este simulador no busca predecir el futuro con exactitud, sino ofrecer una representación probabilística del fútbol, donde cada partido puede tener múltiples resultados posibles.</p>
-        </div>
-
-    
-    </main>
-
-    <div>
-        <h3>¿Qué puedes hacer?</h3>
-            <p>Simula partidos entre selecciones nacionales y obtén:</p>
-        <ul>
-            <li>Probabilidad de victoria</li>
-            <li>Probabilidad de empate</li>
-            <li>Marcador simulado</li>
-            <li>Resultado del partido basado en goles</li>
-        </ul>
-    </div>
-
-    <div class="features">
-
-        <div class="card">
-            <h3><a href="{{ url_for('predictions') }}">Selecciones participantes</a></h3>
-            <p>Simula partidos entre selecciones nacionales y obtén:</p>
-        </div>
-
-        <div class="card">
-            <h3>Ranking</h3>
-            <p>Consulta el ranking de selecciones basado en el sistema Elo, que ajusta la fuerza de cada selección según su rendimiento.</p>
-        </div>
-
-        <div class="card">
-            <h3>Calendario</h3>
-            <p>Explora los partidos programados del torneo.</p>
-        </div>
-
-        <div class="card">
-            <h3>Sedes</h3>
-            <p>Descubre las ciudades y estadios donde se disputará la Copa Mundial 2026.</p>
-        </div>
-
-    </div>
-
-    <div>
-
-    </div>
-
-
-    <footer>
-        <p>&copy; 2026 Copa Mundial de la FIFA. Todos los derechos reservados.</p>
-    </footer>
-</body>
-</html>
+    <section id="funcionalidades" class="features" aria-labelledby="features-title">
+        <h2 id="features-title" class="sr-only">Funcionalidades del proyecto</h2>
+        <article class="feature-card feature-card--available">
+            <svg class="feature-card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 20 18l8 8 10-16M10 38h28M10 38v-8M20 38v-12M30 38V24M40 38V10" /></svg>
+            <div><h3><a href="{{ url_for('predictions') }}">Simulación de partidos</a></h3><p>Genera un marcador y estima el resultado de un enfrentamiento.</p></div>
+        </article>
+        <article class="feature-card feature-card--future">
+            <svg class="feature-card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32M12 36V24h7v12M22 36V16h7v20M32 36V8h7v28" /></svg>
+            <div><h3>Modelo de clasificación Elo</h3><p>Compara la fuerza relativa de las selecciones mediante el sistema Elo.</p></div>
+        </article>
+        <article class="feature-card feature-card--future">
+            <svg class="feature-card__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="2" /><path d="M15 6v8M33 6v8M7 20h34M15 27h.01M24 27h.01M33 27h.01M15 34h.01M24 34h.01" /></svg>
+            <div><h3>Probabilidades de resultados</h3><p>Visualiza las probabilidades de victoria, empate y derrota.</p></div>
+        </article>
+        <article class="feature-card feature-card--future">
+            <svg class="feature-card__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42s13-12 13-23a13 13 0 1 0-26 0c0 11 13 23 13 23Z" /><circle cx="24" cy="19" r="4" /></svg>
+            <div><h3>Metodología y transparencia</h3><p>Conoce los principios estadísticos que sustentan cada estimación.</p></div>
+        </article>
+    </section>
+</main>
+{% endblock %}

@@ -105,6 +105,11 @@ def predictions():
     return render_template("predictions.html")
 
 
+@app.route("/methodology")
+def methodology():
+    return render_template("methodology.html")
+
+
 @app.route("/teams", methods=["GET"])
 def equipos_disponibles():
     return jsonify({"teams": obtener_equipos()})
