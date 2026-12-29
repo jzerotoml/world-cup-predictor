@@ -92,3 +92,46 @@ Esta iteración comprende únicamente el Home, el Simulador y los componentes gl
 Ranking Elo, Calendario, Sedes y Metodología quedan reservados para futuras iteraciones.
 
 Las referencias visuales se incorporarán posteriormente en `docs/design/references/` y deberán utilizarse como guía de implementación.
+
+## 9. Implementación CSS
+
+El sistema se carga sin `@import`, mediante enlaces explícitos en `templates/base.html`, en este orden:
+
+1. `static/css/styles.css`: punto de entrada documentado y compatibilidad del sistema.
+2. `static/css/tokens.css`: tokens semánticos de color, tipografía, espaciado, dimensiones y transiciones.
+3. `static/css/base.css`: reset, estilos fundamentales y utilidades de accesibilidad.
+4. `static/css/layout.css`: estructuras compartidas y distribución responsive de header y footer.
+5. `static/css/components.css`: navbar, marca, botones, eyebrow y componentes compartidos.
+6. `static/css/home.css` o `static/css/predictions.css`: estilos específicos de cada página.
+
+Esta carga explícita preserva el orden de cascada sin cadenas de `@import` y permite que Flask sirva cada recurso directamente.
+
+### Tokens actuales
+
+Los tokens globales se definen en `tokens.css`:
+
+| Token | Valor |
+| --- | --- |
+| `--color-primary` | `#000000` |
+| `--color-secondary` | `#FFFFFF` |
+| `--color-accent` | `#C6A76D` |
+| `--color-surface` | `#F5F5F5` |
+| `--color-muted` | `#737373` |
+| `--color-border` | `#E5E5E5` |
+| `--color-probability-a` | `#328EE5` |
+| `--color-probability-draw` | `#A9ADB3` |
+| `--color-probability-b` | `#D93636` |
+| `--color-probability-a-text` | `#237EDB` |
+| `--color-probability-draw-text` | `#73777D` |
+| `--color-probability-b-text` | `#D63232` |
+
+Los colores de probabilidades deben reutilizar estos tokens y no declarar valores hexadecimales directamente en las páginas.
+
+### Convenciones
+
+- Los componentes compartidos utilizan nombres descriptivos con kebab-case, por ejemplo `.site-header`, `.site-navigation` y `.button--primary`.
+- Los estilos específicos de una página se mantienen en su hoja correspondiente y no deben duplicarse en `styles.css`.
+- Los tokens semánticos se prefieren sobre valores directos para colores, espaciado y transiciones.
+- Las nuevas páginas deben extender `templates/base.html`, reutilizar los componentes compartidos e incluir una hoja CSS específica solo para sus reglas propias.
+- Los estilos responsive deben añadirse en el módulo responsable del componente o layout, manteniendo la cascada explícita.
+- Toda nueva interacción debe incluir estados `hover`, `focus-visible`, `disabled` cuando corresponda y soporte para `prefers-reduced-motion`.

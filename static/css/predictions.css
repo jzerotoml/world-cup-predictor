@@ -33,17 +33,15 @@
 .probability { display: grid; gap: .5rem; }
 .probability__label { font-weight: 600; }
 .probability__value { font-size: clamp(1.75rem, 4vw, 2.75rem); }
-.probability--a .probability__value { color: #237edb; }
-.probability--draw .probability__value { color: #73777d; }
-.probability--b .probability__value { color: #d63232; }
+.probability--a .probability__value { color: var(--color-probability-a-text); }
+.probability--draw .probability__value { color: var(--color-probability-draw-text); }
+.probability--b .probability__value { color: var(--color-probability-b-text); }
 .probability-bar { display: flex; width: 100%; height: 1.5rem; margin-top: 1.5rem; overflow: hidden; background: var(--color-border); border-radius: .75rem; }
 .probability-bar__segment { min-width: 0; transition: width var(--transition-fast); }
-.probability-bar__segment.probability--a { background: #328ee5; }
-.probability-bar__segment.probability--draw { background: #a9adb3; }
-.probability-bar__segment.probability--b { background: #d93636; }
+.probability-bar__segment.probability--a { background: var(--color-probability-a); }
+.probability-bar__segment.probability--draw { background: var(--color-probability-draw); }
+.probability-bar__segment.probability--b { background: var(--color-probability-b); }
 .result-again { display: block; margin: 2.5rem auto 0; }
-.button--outline { color: var(--color-primary); background: var(--color-secondary); border: 2px solid var(--color-accent); }
-.button--outline:hover, .button--outline:focus-visible { color: var(--color-secondary); background: var(--color-primary); }
 .result-message { margin: 0; color: var(--color-primary); text-align: center; }
 
 @media (max-width: 760px) {
