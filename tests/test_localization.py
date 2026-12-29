@@ -77,10 +77,10 @@ class LocalizationTests(unittest.TestCase):
 
         for text in (
             "Copa Mundial de la FIFA",
-            "Simula partidos",
-            "Ranking Elo",
-            "Calendario",
-            "Sedes",
+            "Simulación de partidos",
+            "Modelo de clasificación Elo",
+            "Probabilidades de resultados",
+            "Metodología y transparencia",
         ):
             self.assertIn(text, landing)
 
@@ -159,7 +159,7 @@ class LocalizationTests(unittest.TestCase):
                 ROOT / "templates" / "components" / "footer.html",
             )
         )
-        for text in ("España", "México", "Inglaterra", "análisis", "selección"):
+        for text in ("España", "México", "Inglaterra", "Análisis", "selección"):
             self.assertTrue(
                 text in script
                 or text in landing

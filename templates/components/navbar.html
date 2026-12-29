@@ -4,17 +4,14 @@
         <span class="brand-name">World Cup<br><strong>Predictor 2026</strong></span>
     </a>
 
-    <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
+    <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Abrir navegación">
         <span class="sr-only">Abrir menú</span>
         <span aria-hidden="true">☰</span>
     </button>
 
     <nav id="site-navigation" class="site-navigation" aria-label="Navegación principal">
-        <a class="{% if request.endpoint == 'index' %}is-active{% endif %}" href="{{ url_for('index') }}">Inicio</a>
-        <a class="{% if request.endpoint == 'predictions' %}is-active{% endif %}" href="{{ url_for('predictions') }}">Simulador</a>
-        <span aria-disabled="true">Ranking Elo</span>
-        <span aria-disabled="true">Calendario</span>
-        <span aria-disabled="true">Sedes <span class="sr-only">Grupos · Estadios</span></span>
-        <span aria-disabled="true">Metodología</span>
+        <a class="{% if request.endpoint == 'index' %}is-active{% endif %}" {% if request.endpoint == 'index' %}aria-current="page"{% endif %} href="{{ url_for('index') }}">Inicio</a>
+        <a class="{% if request.endpoint == 'predictions' %}is-active{% endif %}" {% if request.endpoint == 'predictions' %}aria-current="page"{% endif %} href="{{ url_for('predictions') }}">Predictor</a>
+        <span aria-disabled="true">Metodología <span class="nav-status">Próximamente</span></span>
     </nav>
 </header>

@@ -12,13 +12,55 @@ const apiErrorMessages = {
     "MISSING_TEAM": "Debes seleccionar las dos selecciones.", "NULL_TEAM": "Debes seleccionar las dos selecciones.", "INVALID_TEAM_TYPE": "La selección indicada no tiene un formato válido.", "EMPTY_TEAM": "Debes seleccionar las dos selecciones.", "SAME_TEAM": "Selecciona dos selecciones diferentes.", "UNKNOWN_TEAM": "Una de las selecciones no está disponible.", "INVALID_TEAM_RATING": "Una de las selecciones no tiene una clasificación válida.", "MISSING_BODY": "No se recibió la solicitud del partido.", "UNSUPPORTED_MEDIA_TYPE": "El formato de la solicitud no es compatible.", "INVALID_JSON": "La solicitud contiene datos JSON no válidos.", "INVALID_JSON_PAYLOAD": "La solicitud debe incluir un objeto válido."
 };
 
-window.addEventListener("DOMContentLoaded", loadTeams);
+window.addEventListener("DOMContentLoaded", () => {
+    initializeNavigation();
+    loadTeams();
+});
+
+function initializeNavigation() {
+    const header = document.querySelector(".site-header");
+    const toggle = document.querySelector(".nav-toggle");
+    const navigation = document.getElementById("site-navigation");
+    if (!header || !toggle || !navigation) return;
+
+    const menuLinks = navigation.querySelectorAll("a");
+    const setMenuState = (isOpen) => {
+        header.classList.toggle("menu-open", isOpen);
+        toggle.setAttribute("aria-expanded", String(isOpen));
+        toggle.setAttribute("aria-label", isOpen ? "Cerrar navegación" : "Abrir navegación");
+        menuLinks.forEach(link => link.tabIndex = isOpen || window.innerWidth > 900 ? 0 : -1);
+    };
+
+    const closeMenu = () => setMenuState(false);
+    setMenuState(false);
+    toggle.addEventListener("click", () => setMenuState(!header.classList.contains("menu-open")));
+    navigation.addEventListener("click", event => {
+        if (event.target.closest("a")) closeMenu();
+    });
+    document.addEventListener("click", event => {
+        if (header.classList.contains("menu-open") && !header.contains(event.target)) closeMenu();
+    });
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && header.classList.contains("menu-open")) {
+            closeMenu();
+            toggle.focus();
+        }
+    });
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 900) {
+            header.classList.remove("menu-open");
+            toggle.setAttribute("aria-expanded", "false");
+        }
+        menuLinks.forEach(link => link.tabIndex = window.innerWidth > 900 || header.classList.contains("menu-open") ? 0 : -1);
+    });
+}
 
 async function loadTeams() {
     const teamA = document.getElementById("teamA");
     const teamB = document.getElementById("teamB");
     const predictButton = document.getElementById("predictButton");
     const teamsStatus = document.getElementById("teamsStatus");
+    if (!teamA || !teamB || !predictButton || !teamsStatus) return;
     teamsStatus.textContent = "Cargando selecciones...";
     teamA.disabled = true; teamB.disabled = true; predictButton.disabled = true;
 
@@ -124,7 +166,7 @@ function createFlag(team, className) {
 function renderPredictionResult(data) {
     const result = document.getElementById("resultado");
     result.replaceChildren();
-    const heading = createElement("p", "eyebrow results-eyebrow", "//  Resultado de la simulación");
+    const heading = createElement("h2", "eyebrow results-eyebrow", "//  Resultado de la simulación");
     const score = createElement("div", "result-score");
     const teamA = createElement("div", "result-team result-team--a"); teamA.append(createFlag(data.equipo_a, "result-team__flag"), createElement("strong", "", getTeamDisplayName(data.equipo_a)));
     const teamB = createElement("div", "result-team result-team--b"); teamB.append(createElement("strong", "", getTeamDisplayName(data.equipo_b)), createFlag(data.equipo_b, "result-team__flag"));

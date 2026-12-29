@@ -92,6 +92,28 @@ class StaticNavigationTests(unittest.TestCase):
                     )
                     self.assertEqual(self.client.get(target).status_code, 200)
 
+    def test_navigation_matches_v1_scope_and_marks_methodology_pending(self):
+        for page in ("/", "/predictions"):
+            html = self.client.get(page).get_data(as_text=True)
+            with self.subTest(page=page):
+                self.assertIn(">Inicio<", html)
+                self.assertIn(">Predictor<", html)
+                self.assertIn("Metodología", html)
+                self.assertIn("Próximamente", html)
+                self.assertNotIn(">Ranking Elo<", html)
+                self.assertNotIn(">Calendario<", html)
+                self.assertNotIn(">Sedes<", html)
+
+    def test_shared_navigation_has_mobile_accessibility_contract(self):
+        html = self.client.get("/").get_data(as_text=True)
+        script = (ROOT / "static" / "script.js").read_text(encoding="utf-8")
+        self.assertIn('aria-controls="site-navigation"', html)
+        self.assertIn('aria-expanded="false"', html)
+        self.assertIn('aria-current="page"', html)
+        self.assertIn("initializeNavigation", script)
+        self.assertIn("event.key === \"Escape\"", script)
+        self.assertIn("tabIndex", script)
+
     def test_rendered_pages_do_not_reference_obsolete_paths(self):
         obsolete_references = (
             "href=\"styles.css\"",

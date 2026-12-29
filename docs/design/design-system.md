@@ -89,7 +89,7 @@ Los colores deben centralizarse mediante variables CSS.
 
 Esta iteración comprende únicamente el Home, el Simulador y los componentes globales.
 
-Ranking Elo, Calendario, Sedes y Metodología quedan reservados para futuras iteraciones.
+La navegación de v1.0.0 comprende únicamente Inicio y Predictor. Metodología aparece como opción no interactiva marcada como “Próximamente”. Ranking Elo, Calendario y Sedes no forman parte de la interfaz actual.
 
 Las referencias visuales se incorporarán posteriormente en `docs/design/references/` y deberán utilizarse como guía de implementación.
 
@@ -135,3 +135,9 @@ Los colores de probabilidades deben reutilizar estos tokens y no declarar valore
 - Las nuevas páginas deben extender `templates/base.html`, reutilizar los componentes compartidos e incluir una hoja CSS específica solo para sus reglas propias.
 - Los estilos responsive deben añadirse en el módulo responsable del componente o layout, manteniendo la cascada explícita.
 - Toda nueva interacción debe incluir estados `hover`, `focus-visible`, `disabled` cuando corresponda y soporte para `prefers-reduced-motion`.
+
+### Navegación v1.0.0
+
+La navegación compartida se encuentra en `templates/components/navbar.html` y `footer.html`. Solo Inicio y Predictor son enlaces funcionales; Metodología permanece como marcador no interactivo hasta que exista una ruta autorizada. El menú móvil se controla con `.nav-toggle`, `aria-expanded` y `aria-controls`; se puede cerrar con Escape, clic fuera o activando nuevamente el botón. Los enlaces permanecen fuera del orden de tabulación mientras el menú móvil está cerrado.
+
+El navbar utiliza `position: sticky` con `top: 0`, fondo blanco opaco y `z-index: 100` para permanecer visible durante el desplazamiento sin superponerse incorrectamente con el contenido. El menú móvil conserva su panel desplegable por debajo del header.

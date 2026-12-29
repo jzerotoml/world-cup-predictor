@@ -40,6 +40,7 @@
 }
 
 .site-navigation span { color: var(--color-muted); cursor: default; }
+.nav-status { margin-left: 0.35rem; font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; }
 
 .site-navigation a::after {
     position: absolute;
@@ -78,6 +79,11 @@
     color: var(--color-muted);
     font-size: 0.875rem;
 }
+
+.footer-navigation { display: flex; align-items: center; gap: var(--space-3); }
+.footer-navigation a { color: var(--color-primary); text-decoration: none; }
+.footer-navigation a:hover, .footer-navigation a:focus-visible { color: var(--color-accent); }
+.footer-navigation span { color: var(--color-muted); font-size: 0.875rem; }
 
 .eyebrow {
     margin: 0 0 1.5rem;
@@ -126,6 +132,6 @@
         background: var(--color-secondary);
         border-bottom: 1px solid var(--color-border);
     }
-    .site-header:focus-within .site-navigation, .site-navigation:hover { display: flex; }
+    .site-header.menu-open .site-navigation { display: flex; }
     .site-navigation a, .site-navigation span { padding: 0.75rem 0; }
 }
